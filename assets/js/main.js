@@ -119,37 +119,8 @@
     });
   });
 
-  // Breadcrumbs injection (simple heuristic from document.title)
+  // Current nav activation only
   (function(){
-    const main = document.getElementById('main');
-    if(!main){return;}
-    const h2 = main.querySelector('h2.section-title');
-    const onHome = !!document.getElementById('home');
-    if(h2 && !onHome && !main.querySelector('.breadcrumbs')){
-      const trail = document.createElement('nav');
-      trail.className = 'breadcrumbs';
-      trail.setAttribute('aria-label','面包屑');
-      const home = '<a href="index.html">首页</a>';
-      const current = `<span class="sep">/</span><span class="current">${h2.textContent.trim()}</span>`;
-      trail.innerHTML = home + current;
-      const container = main.querySelector('.container') || main;
-      container.insertBefore(trail, container.firstElementChild);
-
-      // Add BreadcrumbList structured data
-      const ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {"@type":"ListItem","position":1,"name":"首页","item": location.origin + location.pathname.replace(/[^/]*$/, 'index.html')},
-          {"@type":"ListItem","position":2,"name": h2.textContent.trim(),"item": location.href}
-        ]
-      };
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(ld);
-      document.head.appendChild(script);
-    }
-    // Activate current nav visually if aria-current not present
     const navLinks = document.querySelectorAll('.nav-menu a[href]');
     const path = location.pathname.split('/').pop() || 'index.html';
     navLinks.forEach(a=>{
@@ -204,79 +175,7 @@
     }
   })();
 
-  // Page TOC generation for long-form pages
-  (function(){
-    const main = document.getElementById('main');
-    if(!main){return;}
-    const headings = Array.from(main.querySelectorAll('h2, h3')).filter(h=>h.id || (h.textContent || '').trim().length > 0);
-    // Only generate TOC when there are multiple headings and not on home
-    if(headings.length < 3 || document.getElementById('home')){ return; }
-    // Assign ids when missing
-    headings.forEach(h=>{
-      if(!h.id){
-        h.id = 'h-' + h.textContent.trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/gi,'-').replace(/^-+|-+$/g,'');
-      }
-    });
-    const container = main.querySelector('.container');
-    if(!container){return;}
-    // Create TOC box and place it before the first section-title sibling content
-    const toc = document.createElement('aside');
-    toc.className = 'page-toc';
-    toc.setAttribute('aria-label','页面目录');
-    toc.innerHTML = '<h4>目录</h4><button class="btn small" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-list">展开目录</button><ul id="toc-list" hidden></ul>';
-    const list = toc.querySelector('ul');
-    headings.forEach(h=>{
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = '#' + h.id;
-      a.textContent = h.textContent.trim();
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-    // Insert TOC: if layout has grid, mount into first column; else prepend after breadcrumbs
-    const firstSection = main.querySelector('.section .container') || container;
-    const breadcrumbs = container.querySelector('.breadcrumbs');
-    if(breadcrumbs){
-      breadcrumbs.after(toc);
-    }else{
-      container.insertBefore(toc, container.firstElementChild);
-    }
-    // TOC toggle and default state by viewport
-    const toggle = toc.querySelector('[data-toc-toggle]');
-    function setToc(open){
-      toggle.setAttribute('aria-expanded', String(open));
-      if(open){ list.hidden = false; toggle.textContent = '收起目录'; }
-      else { list.hidden = true; toggle.textContent = '展开目录'; }
-    }
-    // Open by default on large screens, collapsed on small
-    const mql = window.matchMedia('(min-width: 1024px)');
-    function applyPreferred(){ setToc(mql.matches); }
-    applyPreferred();
-    if(typeof mql.addEventListener === 'function'){
-      mql.addEventListener('change', e => setToc(e.matches));
-    }else if(typeof mql.addListener === 'function'){
-      // Safari/older browsers
-      mql.addListener(e => setToc(e.matches));
-    }
-    toggle.addEventListener('click',()=>{
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      setToc(!open);
-    });
-
-    // Scroll spy for TOC
-    const tocLinks = Array.from(toc.querySelectorAll('a'));
-    function updateToc(){
-      const y = window.scrollY + 120;
-      let activeIdx = -1;
-      for(let i=0;i<headings.length;i++){
-        const el = headings[i];
-        if(el.offsetTop <= y) activeIdx = i;
-      }
-      tocLinks.forEach((a,i)=>a.classList.toggle('active', i===activeIdx));
-    }
-    window.addEventListener('scroll', updateToc, {passive:true});
-    window.addEventListener('load', updateToc);
-  })();
+  // Removed Page TOC generation per design: subpages will use manual subnav when needed
 
   const countdownEl = document.querySelector('.countdown');
   if(countdownEl){

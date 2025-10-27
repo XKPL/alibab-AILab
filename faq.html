@@ -57,16 +57,45 @@
     <main id="main">
       <section id="faq" class="section">
         <div class="container">
-          <h1 class="visually-hidden">常见问题</h1>
-          <h2 class="section-title">常见问题</h2>
-          <details class="faq">
-            <summary>是否必须开源代码？</summary>
-            <p>我们鼓励开源，决赛队伍需提供可复现的二进制或容器镜像，开源条款以最终指南为准。</p>
-          </details>
+          <!-- 面包屑导航 -->
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span class="separator">/</span>
+            <span>常见问题</span>
+          </nav>
+
+          <h1 class="section-title">常见问题</h1>
+          <nav class="subnav" aria-label="本页导航">
+            <a href="#faq-participation">参赛与赛道</a>
+            <a href="#faq-submission">提交与开源</a>
+            <a href="#faq-resources">算力与资源</a>
+          </nav>
+        </div>
+      </section>
+
+      <section id="faq-participation" class="section alt reveal">
+        <div class="container">
+          <h2 class="section-title">参赛与赛道</h2>
           <details class="faq">
             <summary>可以同时参与多个赛道吗？</summary>
             <p>可以，但每个赛道需单独提交并符合对应规范。</p>
           </details>
+        </div>
+      </section>
+
+      <section id="faq-submission" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">提交与开源</h2>
+          <details class="faq">
+            <summary>是否必须开源代码？</summary>
+            <p>我们鼓励开源，决赛队伍需提供可复现的二进制或容器镜像，开源条款以最终指南为准。</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="faq-resources" class="section alt reveal">
+        <div class="container">
+          <h2 class="section-title">算力与资源</h2>
           <details class="faq">
             <summary>是否提供算力支持？</summary>
             <p>后续将公布可申请的算力与数据访问政策。</p>

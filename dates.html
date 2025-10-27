@@ -57,38 +57,91 @@
     <main id="main">
       <section id="dates" class="section">
         <div class="container">
-          <h1 class="visually-hidden">重要日期</h1>
-          <h2 class="section-title">重要日期</h2>
-          <ol class="timeline">
+          <!-- 面包屑导航 -->
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span class="separator">/</span>
+            <span>重要日期</span>
+          </nav>
+
+          <h1 class="section-title">重要日期</h1>
+          <p class="lead">竞赛分为报名、开发、提交、评审、颁奖五个阶段。请参赛队伍严格遵守时间节点，逾期提交将不予受理。</p>
+
+          <nav class="subnav" aria-label="本页导航">
+            <a href="#timeline">时间线</a>
+            <a href="#timezone">时区说明</a>
+            <a href="#calendar">日历提醒</a>
+          </nav>
+          
+          <ol id="timeline" class="timeline">
             <li class="timeline-item reveal">
               <div class="time">2025-01-15</div>
               <div class="content">
                 <h4>报名开启</h4>
-                <p>发布数据与基线，开放报名与答疑渠道。</p>
+                <p>发布数据集与基线代码，开放报名与答疑渠道。参赛队伍需在官方平台注册并完成实名认证。</p>
+                <p class="mt-8 text-muted text-sm">✓ 数据集下载 | ✓ 基线代码 | ✓ 技术文档</p>
               </div>
             </li>
             <li class="timeline-item reveal">
               <div class="time">2025-03-15</div>
               <div class="content">
                 <h4>中期检查</h4>
-                <p>提交阶段性成果，用于健康度监测与建议反馈。</p>
+                <p>提交阶段性成果，用于健康度监测与建议反馈。非强制但强烈建议参与，有助于获取专家指导。</p>
+                <p class="mt-8 text-muted text-sm">✓ 初步结果 | ✓ 技术路线 | ✓ 遇到的问题</p>
               </div>
             </li>
             <li class="timeline-item reveal">
               <div class="time">2025-05-31</div>
               <div class="content">
-                <h4>最终提交</h4>
-                <p>提交代码、模型工件与技术报告，进入评测与评审阶段。</p>
+                <h4>最终提交截止</h4>
+                <p>提交完整代码、模型工件、技术报告与演示视频，进入评测与评审阶段。逾期提交不予受理。</p>
+                <p class="mt-8 text-muted text-sm">✓ 代码 + Docker | ✓ 技术报告 | ✓ README | ✓ 演示视频（可选）</p>
               </div>
             </li>
             <li class="timeline-item reveal">
-              <div class="time">2025-06</div>
+              <div class="time">2025-06-20</div>
+              <div class="content">
+                <h4>决赛答辩</h4>
+                <p>入围队伍进行线上或线下答辩，展示技术方案与系统演示，接受专家提问与评审。</p>
+                <p class="mt-8 text-muted text-sm">✓ 15 分钟讲解 | ✓ 10 分钟提问 | ✓ 实时演示</p>
+              </div>
+            </li>
+            <li class="timeline-item reveal">
+              <div class="time">2025-06-30</div>
               <div class="content">
                 <h4>颁奖与展示</h4>
-                <p>公布结果，举办线上/线下颁奖与成果展示活动。</p>
+                <p>公布最终结果，举办线上/线下颁奖典礼与成果展示活动，优秀作品在官网与社区推广。</p>
+                <p class="mt-8 text-muted text-sm">✓ 奖金发放 | ✓ 证书颁发 | ✓ 成果展示</p>
               </div>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <!-- 时区说明 -->
+      <section id="timezone" class="section alt reveal">
+        <div class="container">
+          <div class="card">
+            <h3>⏰ 时区说明</h3>
+            <p>所有时间节点均以 <strong>北京时间（UTC+8）</strong> 为准。提交截止时间为当日 <strong>23:59:59</strong>。</p>
+            <p class="mt-12">建议国际参赛队伍提前规划时间，避免因时差导致错过截止时间。如有特殊情况，请提前联系主办方说明。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 日历订阅 -->
+      <section id="calendar" class="section reveal">
+        <div class="container">
+          <div class="grid two">
+            <div>
+              <h2 class="section-title">订阅日历提醒</h2>
+              <p class="lead">将重要日期添加到你的日历，不错过任何关键节点！</p>
+            </div>
+            <div class="flex items-center gap-12">
+              <a class="btn" href="#" aria-disabled="true">下载 .ics 文件（即将开放）</a>
+              <a class="btn ghost" href="contact.html">联系我们</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

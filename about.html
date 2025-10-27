@@ -57,10 +57,24 @@
     <main id="main">
       <section id="about" class="section">
         <div class="container">
-          <h1 class="visually-hidden">关于竞赛</h1>
-          <h2 class="section-title">关于竞赛</h2>
-          <p class="lead">本竞赛旨在推动形式化方法与现代人工智能的深度融合，探索“可验证、可解释、可复现”的智能系统与科学发现范式。参赛队伍将围绕多条赛道开展模型构建、系统实现与研究报告撰写，提交规范化成果参与评测与评审。</p>
-          <div class="stats">
+          <!-- 面包屑导航 -->
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span class="separator">/</span>
+            <span>关于竞赛</span>
+          </nav>
+
+          <h1 class="section-title">关于竞赛</h1>
+          <p class="lead">本竞赛旨在推动形式化方法与现代人工智能的深度融合，探索"可验证、可解释、可复现"的智能系统与科学发现范式。参赛队伍将围绕多条赛道开展模型构建、系统实现与研究报告撰写，提交规范化成果参与评测与评审。</p>
+
+          <nav class="subnav" aria-label="本页导航">
+            <a href="#about-stats">亮点速览</a>
+            <a href="#about-background">竞赛背景</a>
+            <a href="#about-goals">竞赛目标</a>
+            <a href="#about-benefits">参赛收益</a>
+          </nav>
+          
+          <div id="about-stats" class="stats">
             <div class="stat">
               <div class="num">4</div>
               <div class="label">核心赛道</div>
@@ -77,6 +91,70 @@
               <div class="num">全球</div>
               <div class="label">面向范围</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 新增：竞赛背景 -->
+      <section id="about-background" class="section alt reveal">
+        <div class="container">
+          <h2 class="section-title">竞赛背景</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>时代挑战</h3>
+              <p>当前 AI 系统在可靠性、可解释性和可追溯性方面面临巨大挑战。深度学习模型虽然强大，但缺乏形式化保证，难以应用于安全关键领域。</p>
+              <p>形式化方法提供了严格的数学框架，但传统工具的自动化程度和易用性有待提升。</p>
+            </div>
+            <div class="card">
+              <h3>范式融合</h3>
+              <p>本竞赛致力于探索 <strong>AI × 形式化方法</strong> 的协同路径：</p>
+              <ul class="check">
+                <li>用 AI 提升定理证明的自动化水平</li>
+                <li>用形式化方法增强 AI 的可信性</li>
+                <li>构建可验证的科学发现流程</li>
+                <li>推动程序合成与验证技术革新</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 新增：竞赛目标 -->
+      <section id="about-goals" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">竞赛目标</h2>
+          <div class="grid cards three">
+            <article class="card">
+              <h3>📐 技术突破</h3>
+              <p>推动自动定理证明、科学发现代理、符号推理、程序验证等核心技术发展，产出可复现的研究成果。</p>
+            </article>
+            <article class="card">
+              <h3>🌍 生态构建</h3>
+              <p>汇聚全球研究者与工程师，建立开放的数据集、基线系统和评测标准，促进社区繁荣。</p>
+            </article>
+            <article class="card">
+              <h3>🚀 人才培养</h3>
+              <p>培养具备形式化思维和 AI 工程能力的复合型人才，为下一代可信 AI 奠定人才基础。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 新增：参赛收益 -->
+      <section id="about-benefits" class="section alt reveal">
+        <div class="container">
+          <h2 class="section-title">参赛收益</h2>
+          <div class="grid two">
+            <ul class="check">
+              <li><strong>技术挑战</strong>：接触前沿技术课题，积累形式化方法与 AI 融合经验</li>
+              <li><strong>顶级平台</strong>：与阿里巴巴、上海人工智能实验室专家交流</li>
+              <li><strong>丰厚奖励</strong>：总奖金池 50 万元，获奖队伍有机会获得合作机会</li>
+            </ul>
+            <ul class="check">
+              <li><strong>成果展示</strong>：优秀作品在行业会议/期刊展示，扩大学术影响力</li>
+              <li><strong>职业发展</strong>：表现优异者可获得实习/工作推荐机会</li>
+              <li><strong>开源贡献</strong>：所有产出将开源，为社区做出持久贡献</li>
+            </ul>
           </div>
         </div>
       </section>

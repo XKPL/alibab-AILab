@@ -55,33 +55,160 @@
     </header>
 
     <main id="main">
-      <section id="evaluation" class="section alt">
+      <section id="evaluation" class="section">
         <div class="container">
-          <h1 class="visually-hidden">评测与排名</h1>
-          <h2 class="section-title">评测与排名</h2>
+          <!-- 面包屑导航 -->
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span class="separator">/</span>
+            <span>评测与排名</span>
+          </nav>
+
+          <h1 class="section-title">评测与排名</h1>
+          <p class="lead">本竞赛采用多维度综合评测体系，结合自动化指标与专家评审，确保评价的全面性与公正性。</p>
+
+          <nav class="subnav" aria-label="本页导航">
+            <a href="#eval-dimensions">评测维度</a>
+            <a href="#eval-process">评测流程</a>
+            <a href="#eval-spec">运行与提交规范</a>
+            <a href="#eval-ranking">排名与公示</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- 评测维度 -->
+      <section id="eval-dimensions" class="section alt reveal">
+        <div class="container">
+          <h2 class="section-title">评测维度</h2>
+          <div class="grid cards three">
+            <article class="card">
+              <h3>✅ 正确性（30%）</h3>
+              <p>证明/推理/规格的正确性与完备性，是否通过测试用例，形式化保证的有效性。</p>
+              <ul class="disc">
+                <li>证明正确率</li>
+                <li>推理逻辑完整性</li>
+                <li>边界条件处理</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>🔍 严谨性（25%）</h3>
+              <p>形式化证据的规范程度，可验证性与可追溯性，是否提供完整推导链。</p>
+              <ul class="disc">
+                <li>形式化规范遵循度</li>
+                <li>证明步骤可追溯</li>
+                <li>依赖关系清晰</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>⚡ 效率（15%）</h3>
+              <p>时间与空间开销，推理深度与搜索效率，系统响应速度。</p>
+              <ul class="disc">
+                <li>运行时间</li>
+                <li>内存占用</li>
+                <li>推理步数</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>💪 鲁棒性（10%）</h3>
+              <p>对分布外样本、边缘情况、输入干扰的稳健性与容错能力。</p>
+              <ul class="disc">
+                <li>异常输入处理</li>
+                <li>分布外泛化</li>
+                <li>噪声鲁棒性</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>💡 创新性（10%）</h3>
+              <p>方法新颖性，技术思想的启发性，对领域的贡献潜力。</p>
+              <ul class="disc">
+                <li>技术创新点</li>
+                <li>方法新颖度</li>
+                <li>理论贡献</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>🔄 复现性（10%）</h3>
+              <p>代码可运行性，文档完整性，开源程度与社区友好性。</p>
+              <ul class="disc">
+                <li>一键运行</li>
+                <li>文档质量</li>
+                <li>代码规范</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 评测流程 -->
+      <section id="eval-process" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">评测流程</h2>
+          <div class="card">
+            <ol class="steps">
+              <li><strong>自动化评测</strong>：使用统一测试集在 Docker 容器中运行，记录正确率、运行时间、资源占用等指标</li>
+              <li><strong>代码审查</strong>：专家审查代码质量、技术方案、创新点，检查是否存在违规行为</li>
+              <li><strong>报告评审</strong>：评审技术报告的完整性、方法描述、实验设计、结果分析</li>
+              <li><strong>答辩评分</strong>：决赛队伍进行现场答辩，专家根据讲解质量、问答表现给出评分</li>
+              <li><strong>综合排名</strong>：汇总各维度得分，加权计算最终排名，公示结果并接受申诉</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 运行规范 -->
+      <section id="eval-spec" class="section alt reveal">
+        <div class="container">
+          <h2 class="section-title">运行与提交规范</h2>
           <div class="grid two">
-            <div>
-              <h3>评测维度</h3>
-              <ul class="check">
-                <li>正确性：证明/推理/规格满足度</li>
-                <li>严谨性：形式化证据、可验证性与可追溯</li>
-                <li>效率：时间/空间开销，推理深度</li>
-                <li>鲁棒性：对分布外样本/干扰的稳健</li>
-                <li>创新性：方法新颖、思想启发</li>
-                <li>复现性：开源程度、运行可靠性</li>
+            <div class="card">
+              <h3>Docker 环境</h3>
+              <p>统一使用 Docker 容器执行，以保证可复现与公平性：</p>
+              <ul class="disc">
+                <li><strong>基础镜像</strong>：ubuntu:22.04 或 python:3.10-slim</li>
+                <li><strong>资源限制</strong>：8 核 CPU、32GB RAM、4 小时超时</li>
+                <li><strong>GPU 支持</strong>：部分赛道提供 1×V100 GPU</li>
+                <li><strong>网络限制</strong>：评测时禁止外网访问</li>
               </ul>
             </div>
-            <div>
-              <h3>运行与提交规范</h3>
-              <p>统一容器环境执行（Docker），以保证可复现与公平性。所有提交需包含一键运行脚本与评测说明。</p>
-              <details>
-                <summary>技术要点</summary>
-                <ul class="disc">
-                  <li>Docker 基础镜像与资源限制</li>
-                  <li>评测接口与输入/输出契约</li>
-                  <li>隐私与安全合规要求</li>
-                </ul>
-              </details>
+            <div class="card">
+              <h3>提交检查清单</h3>
+              <ul class="check">
+                <li>Dockerfile 正确构建，镜像大小 < 10GB</li>
+                <li>README 包含运行步骤、依赖说明、预期结果</li>
+                <li>一键运行脚本 run.sh 无报错</li>
+                <li>输出格式符合评测接口规范</li>
+                <li>代码通过 lint 检查，无明显错误</li>
+                <li>技术报告完整，格式规范</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 排名与公示 -->
+      <section id="eval-ranking" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">排名与公示</h2>
+          <div class="grid two">
+            <div class="card">
+              <h3>排行榜</h3>
+              <p>初赛阶段将持续更新排行榜，参赛队伍可实时查看成绩：</p>
+              <ul class="disc">
+                <li>每日更新（北京时间 00:00）</li>
+                <li>显示队伍排名、得分、关键指标</li>
+                <li>匿名显示队伍编号，保护隐私</li>
+                <li>决赛后公开优秀队伍信息</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>申诉机制</h3>
+              <p>对评测结果有疑问的队伍可在 3 日内提出申诉：</p>
+              <ul class="disc">
+                <li>提交申诉表单，说明疑问点</li>
+                <li>提供相关证据与日志</li>
+                <li>组委会 5 个工作日内回复</li>
+                <li>申诉结果为最终裁定</li>
+              </ul>
             </div>
           </div>
         </div>

@@ -57,27 +57,188 @@
     <main id="main">
       <section id="submission" class="section">
         <div class="container">
-          <h1 class="visually-hidden">提交方式</h1>
-          <h2 class="section-title">提交方式</h2>
+          <!-- 面包屑导航 -->
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span class="separator">/</span>
+            <span>提交方式</span>
+          </nav>
+
+          <nav class="subnav" aria-label="本页导航">
+            <a href="#sub-checklist">提交清单</a>
+            <a href="#sub-artifact">技术工件说明</a>
+            <a href="#sub-report">技术报告规范</a>
+            <a href="#sub-process">提交流程</a>
+            <a href="#sub-faq">常见问题</a>
+          </nav>
+          
+          <h1 class="section-title">提交方式</h1>
+          <p class="lead">参赛队伍需提交技术工件、技术报告和补充材料。请严格按照规范准备，确保评测顺利进行。</p>
+
+
+        </div>
+      </section>
+
+      <!-- 提交清单 -->
+      <section id="sub-checklist" class="section alt reveal">
+        <div class="container">
+          <h2 class="section-title">提交清单</h2>
+          <div class="grid cards three">
+            <article class="card">
+              <h3>📦 技术工件</h3>
+              <ul class="check">
+                <li>完整源代码（GitHub 仓库链接）</li>
+                <li>Dockerfile 与构建脚本</li>
+                <li>一键运行脚本（run.sh）</li>
+                <li>依赖列表（requirements.txt 等）</li>
+                <li>预训练模型（如适用）</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>📄 技术报告</h3>
+              <ul class="check">
+                <li>8–12 页 PDF（含参考文献）</li>
+                <li>方法描述与技术创新点</li>
+                <li>实验设计与结果分析</li>
+                <li>消融实验与讨论</li>
+                <li>可复现性说明</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>📎 补充材料</h3>
+              <ul class="disc">
+                <li>README 使用说明（必需）</li>
+                <li>系统演示视频（可选，≤5 分钟）</li>
+                <li>补充实验数据（可选）</li>
+                <li>许可证声明（必需）</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 技术工件详细说明 -->
+      <section id="sub-artifact" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">技术工件详细说明</h2>
+          <div class="card">
+            <h3>代码仓库结构</h3>
+            <p>推荐使用以下目录结构，便于评测和复现：</p>
+            <pre class="mt-16"><code>my-solution/
+├── README.md          # 项目说明、运行步骤
+├── Dockerfile         # Docker 构建文件
+├── run.sh             # 一键运行脚本
+├── requirements.txt   # Python 依赖
+├── src/              # 源代码目录
+│   ├── main.py
+│   ├── model.py
+│   └── utils.py
+├── data/             # 数据目录（仅示例，不包含竞赛数据）
+├── checkpoints/      # 预训练模型
+└── LICENSE           # 许可证声明</code></pre>
+
+            <h3 class="mt-24">Docker 构建要求</h3>
+            <ol class="steps">
+              <li><strong>基础镜像</strong>：推荐使用 ubuntu:22.04 或 python:3.10-slim</li>
+              <li><strong>依赖安装</strong>：在 Dockerfile 中完整安装所有依赖，不依赖外网</li>
+              <li><strong>环境变量</strong>：设置必要的环境变量（如 PYTHONPATH）</li>
+              <li><strong>测试验证</strong>：本地测试 Docker 镜像可正常运行</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 技术报告规范 -->
+      <section id="sub-report" class="section alt reveal">
+        <div class="container">
+          <h2 class="section-title">技术报告规范</h2>
           <div class="grid two">
             <div class="card">
-              <h3>技术工件</h3>
+              <h3>必需章节</h3>
               <ol class="steps">
-                <li>fork 官方 baseline 仓库并完成实现</li>
-                <li>使用提供的 Dockerfile 打包可复现环境</li>
-                <li>完善 README 与一键评测脚本</li>
-                <li>提交压缩包或仓库链接</li>
+                <li><strong>摘要</strong>：200–300 字，概述方法与结果</li>
+                <li><strong>引言</strong>：问题背景、挑战、本文贡献</li>
+                <li><strong>相关工作</strong>：领域现状与相关研究</li>
+                <li><strong>方法</strong>：技术方案详细描述</li>
+                <li><strong>实验</strong>：数据集、评测指标、结果分析</li>
+                <li><strong>消融实验</strong>：各模块贡献度分析</li>
+                <li><strong>结论</strong>：总结与未来工作</li>
               </ol>
-              <a class="btn" href="#" aria-disabled="true">基线仓库（即将开放）</a>
             </div>
             <div class="card">
-              <h3>技术报告</h3>
+              <h3>格式要求</h3>
               <ul class="disc">
-                <li>8–12 页 PDF（建议使用 LaTeX 模板）</li>
-                <li>包含方法、实验、消融与可复现说明</li>
-                <li>署名与单位按投稿指南规范</li>
+                <li><strong>页数</strong>：8–12 页（不含参考文献）</li>
+                <li><strong>字体</strong>：建议 Times New Roman 10pt</li>
+                <li><strong>格式</strong>：建议使用 LaTeX（提供模板）</li>
+                <li><strong>图表</strong>：清晰可读，带标题和编号</li>
+                <li><strong>引用</strong>：完整列出所有参考文献</li>
+                <li><strong>署名</strong>：队长姓名 + 单位</li>
               </ul>
-              <a class="btn ghost" href="#" aria-disabled="true">投稿入口（开放前通知）</a>
+              <p style="margin-top:16px">
+                <a class="btn ghost" href="#" aria-disabled="true">下载 LaTeX 模板（即将开放）</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 提交流程 -->
+      <section id="sub-process" class="section reveal">
+        <div class="container">
+          <h2 class="section-title">提交流程</h2>
+          <div class="card">
+            <ol class="steps">
+              <li><strong>准备材料</strong>：按照清单准备所有必需文件，本地测试通过</li>
+              <li><strong>上传代码</strong>：将代码推送到 GitHub 仓库（设为 Public），或打包为 .zip 上传</li>
+              <li><strong>提交表单</strong>：在官方平台填写提交表单，提供仓库链接或文件链接</li>
+              <li><strong>上传报告</strong>：上传技术报告 PDF，文件名格式：TeamName_Report.pdf</li>
+              <li><strong>确认提交</strong>：系统发送确认邮件，请检查邮箱并保存回执</li>
+            </ol>
+            <p class="mt-20 flex justify-center gap-12">
+              <a class="btn primary" href="#" aria-disabled="true">提交入口（2025-01-15 开放）</a>
+              <a class="btn ghost" href="#" aria-disabled="true">查看基线代码</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 常见问题 -->
+      <section id="sub-faq" class="section alt reveal">
+        <div class="container">
+          <h2 class="section-title">提交常见问题</h2>
+          <div class="grid two">
+            <details class="faq">
+              <summary>代码必须开源吗？</summary>
+              <p>决赛入围队伍需提供完整代码供评测，是否开源可自行决定。建议开源以提升社区影响力。</p>
+            </details>
+            <details class="faq">
+              <summary>可以提交多次吗？</summary>
+              <p>可以，但只有截止时间前的最后一次提交有效。建议提前测试，避免最后时刻出错。</p>
+            </details>
+            <details class="faq">
+              <summary>Docker 镜像太大怎么办？</summary>
+              <p>尽量精简依赖，使用多阶段构建，删除不必要的缓存文件。镜像大小限制为 10GB。</p>
+            </details>
+            <details class="faq">
+              <summary>报告超过 12 页怎么办？</summary>
+              <p>严格限制 12 页（不含参考文献）。可将详细实验数据放在补充材料中。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section reveal">
+        <div class="container">
+          <div class="grid two">
+            <div>
+              <h2 class="section-title">准备好了吗？</h2>
+              <p class="lead">认真准备提交材料，展示你的技术实力！</p>
+            </div>
+            <div class="flex items-center gap-12">
+              <a class="btn primary" href="#" aria-disabled="true">提交作品</a>
+              <a class="btn" href="faq.html">查看 FAQ</a>
             </div>
           </div>
         </div>
